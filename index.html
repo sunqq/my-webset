@@ -23,13 +23,50 @@
         <section id="home" class="hero">
             <!-- 动态背景网格 -->
             <div class="grid-bg"></div>
+            
+            <!-- 扫描线效果 -->
+            <div class="scan-line"></div>
+            <div class="scan-line-delayed"></div>
+            
+            <!-- 数字雨背景 -->
+            <canvas id="matrix-canvas"></canvas>
+            
+            <!-- 粒子连线 -->
             <canvas id="particle-canvas"></canvas>
+            
+            <!-- 数据流动线条 -->
+            <div class="data-flow">
+                <div class="flow-line line-1"></div>
+                <div class="flow-line line-2"></div>
+                <div class="flow-line line-3"></div>
+                <div class="flow-line line-4"></div>
+                <div class="flow-line line-5"></div>
+            </div>
+            
+            <!-- 六边形网格 -->
+            <div class="hexagon-grid">
+                <div class="hex-row">
+                    <div class="hex"></div><div class="hex"></div><div class="hex"></div>
+                    <div class="hex"></div><div class="hex"></div><div class="hex"></div>
+                </div>
+                <div class="hex-row">
+                    <div class="hex"></div><div class="hex active"></div><div class="hex"></div>
+                    <div class="hex active"></div><div class="hex"></div><div class="hex active"></div>
+                </div>
+                <div class="hex-row">
+                    <div class="hex"></div><div class="hex"></div><div class="hex active"></div>
+                    <div class="hex"></div><div class="hex"></div><div class="hex"></div>
+                </div>
+            </div>
             
             <!-- 神策风格装饰元素 -->
             <div class="sensors-elements">
                 <div class="data-ring ring-1"></div>
                 <div class="data-ring ring-2"></div>
                 <div class="data-ring ring-3"></div>
+                <div class="glow-orb orb-1"></div>
+                <div class="glow-orb orb-2"></div>
+                <div class="glow-orb orb-3"></div>
                 <div class="float-card card-1">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M3 3v18h18"/>

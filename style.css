@@ -553,3 +553,169 @@ footer {
         padding: 0.4rem 0.75rem;
     }
 }
+/* 扫描线效果 */
+.scan-line, .scan-line-delayed {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(79, 195, 247, 0.8), transparent);
+    box-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+    z-index: 4;
+    animation: scan 8s linear infinite;
+}
+
+.scan-line-delayed {
+    animation-delay: -4s;
+    opacity: 0.5;
+}
+
+@keyframes scan {
+    0% { top: -2px; }
+    100% { top: 100vh; }
+}
+
+/* 数字雨 Canvas */
+#matrix-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    opacity: 0.15;
+}
+
+/* 数据流动线条 */
+.data-flow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.flow-line {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(79, 195, 247, 0.6), transparent);
+    animation: flowMove linear infinite;
+}
+
+.flow-line::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -2px;
+    width: 20px;
+    height: 5px;
+    background: rgba(79, 195, 247, 0.8);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(79, 195, 247, 0.8);
+}
+
+.line-1 { top: 15%; width: 40%; animation-duration: 12s; animation-delay: 0s; }
+.line-2 { top: 35%; width: 60%; animation-duration: 15s; animation-delay: -3s; }
+.line-3 { top: 55%; width: 35%; animation-duration: 10s; animation-delay: -6s; }
+.line-4 { top: 75%; width: 50%; animation-duration: 14s; animation-delay: -2s; }
+.line-5 { top: 90%; width: 45%; animation-duration: 11s; animation-delay: -8s; }
+
+@keyframes flowMove {
+    0% { transform: translateX(-100%); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateX(100vw); opacity: 0; }
+}
+
+/* 六边形网格 */
+.hexagon-grid {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.hex-row {
+    display: flex;
+    justify-content: center;
+    margin: -8px 0;
+}
+
+.hex-row:nth-child(even) {
+    margin-left: 26px;
+}
+
+.hex {
+    width: 40px;
+    height: 46px;
+    background: transparent;
+    border: 1px solid rgba(79, 195, 247, 0.3);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    margin: 2px;
+    transition: all 0.3s ease;
+}
+
+.hex.active {
+    background: rgba(79, 195, 247, 0.2);
+    border-color: rgba(79, 195, 247, 0.6);
+    box-shadow: 0 0 15px rgba(79, 195, 247, 0.3);
+    animation: hexPulse 3s ease-in-out infinite;
+}
+
+@keyframes hexPulse {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.5; }
+}
+
+/* 发光球体 */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    z-index: 2;
+    animation: orbFloat 10s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(79, 195, 247, 0.4) 0%, transparent 70%);
+    top: 20%;
+    right: 20%;
+}
+
+.orb-2 {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(33, 150, 243, 0.3) 0%, transparent 70%);
+    bottom: 30%;
+    left: 15%;
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(79, 195, 247, 0.35) 0%, transparent 70%);
+    top: 60%;
+    right: 30%;
+    animation-delay: -2s;
+}
+
+@keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(20px, -20px) scale(1.1); }
+    66% { transform: translate(-10px, 10px) scale(0.95); }
+}
+
+/* 增强粒子效果 */
+#particle-canvas {
+    z-index: 4;
+}

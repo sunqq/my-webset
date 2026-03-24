@@ -189,3 +189,126 @@ if (!localStorage.getItem('visited')) {
         });
     });
 })();
+
+// 数字雨效果 (Matrix Rain)
+(function() {
+    const canvas = document.getElementById('matrix-canvas');
+    if (!canvas) return;
+    
+    const ctx = canvas.getContext('2d');
+    
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    
+    // 字符集 - 数字和数据相关符号
+    const chars = '01DATAアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+    const charArray = chars.split('');
+    
+    const fontSize = 14;
+    const columns = Math.floor(canvas.width / fontSize);
+    const drops = [];
+    
+    // 初始化每列的起始位置
+    for (let i = 0; i < columns; i++) {
+        drops[i] = Math.random() * -100;
+    }
+    
+    let frameCount = 0;
+    let isActive = true;
+    let animationId = null;
+    
+    function draw() {
+        if (!isActive) return;
+        
+        frameCount++;
+        // 每2帧更新一次，降低性能消耗
+        if (frameCount % 2 !== 0) {
+            animationId = requestAnimationFrame(draw);
+            return;
+        }
+        
+        // 半透明黑色覆盖，形成拖尾效果
+        ctx.fillStyle = 'rgba(13, 71, 161, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.fillStyle = 'rgba(79, 195, 247, 0.5)';
+        ctx.font = fontSize + 'px monospace';
+        
+        for (let i = 0; i < drops.length; i++) {
+            // 随机选择字符
+            const char = charArray[Math.floor(Math.random() * charArray.length)];
+            
+            // 绘制字符
+            ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+            
+            // 偶尔绘制亮色字符
+            if (Math.random() > 0.98) {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+                ctx.fillStyle = 'rgba(79, 195, 247, 0.5)';
+            }
+            
+            // 移动雨滴位置
+            drops[i]++;
+            
+            // 重置雨滴位置
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+        }
+        
+        animationId = requestAnimationFrame(draw);
+    }
+    
+    draw();
+    
+    // 响应式
+    window.addEventListener('resize', () => {
+        resizeCanvas();
+        const newColumns = Math.floor(canvas.width / fontSize);
+        while (drops.length < newColumns) drops.push(Math.random() * -100);
+        while (drops.length > newColumns) drops.pop();
+    });
+    
+    // 页面可见性控制
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            isActive = false;
+            if (animationId) cancelAnimationFrame(animationId);
+        } else {
+            isActive = true;
+            draw();
+        }
+    });
+})();
+
+// 六边形网格动态激活效果
+(function() {
+    const hexes = document.querySelectorAll('.hex');
+    if (hexes.length === 0) return;
+    
+    setInterval(() => {
+        // 随机激活一个非活跃六边形
+        const inactiveHexes = Array.from(hexes).filter(h => !h.classList.contains('active'));
+        const activeHexes = Array.from(hexes).filter(h => h.classList.contains('active'));
+        
+        if (inactiveHexes.length > 0 && Math.random() > 0.3) {
+            const randomHex = inactiveHexes[Math.floor(Math.random() * inactiveHexes.length)];
+            randomHex.classList.add('active');
+            
+            // 3秒后移除激活状态
+            setTimeout(() => {
+                randomHex.classList.remove('active');
+            }, 3000);
+        }
+        
+        // 偶尔也移除一个活跃状态
+        if (activeHexes.length > 3 && Math.random() > 0.7) {
+            const randomActive = activeHexes[Math.floor(Math.random() * activeHexes.length)];
+            randomActive.classList.remove('active');
+        }
+    }, 1500);
+})();
